@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>سلومه 🌹</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, #ffe3ec, #f7c6d9);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lock {
+      background: white;
+      padding: 35px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+      animation: floatIn 1.2s ease;
+      width: 90%;
+      max-width: 400px;
+    }
+
+    input {
+      padding: 12px;
+      font-size: 17px;
+      border-radius: 15px;
+      border: 1px solid #ccc;
+      text-align: center;
+      width: 100%;
+      margin-top: 15px;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    button {
+      margin-top: 18px;
+      background: linear-gradient(135deg, #e63956, #ff7aa2);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 40px;
+      font-size: 16px;
+      cursor: pointer;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .card {
+      display: none;
+      position: relative;
+      background: rgba(255,255,255,0.98);
+      border-radius: 30px;
+      padding: 45px 32px;
+      width: 90%;
+      max-width: 430px;
+      text-align: center;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+      animation: floatIn 1.5s ease;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      color: #e63956;
+      font-size: 34px;
+      margin-bottom: 5px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      color: #ff4d6d;
+      font-weight: 500;
+      margin-bottom: 25px;
+      font-size: 20px;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 2;
+      color: #444;
+      min-height: 120px;
+      white-space: pre-line;
+    }
+
+    .heart {
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 60px;
+      animation: beat 1s infinite;
+    }
+
+    .floating-flower {
+      position: absolute;
+      bottom: -50px;
+      font-size: 22px;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes beat {
+      0%,100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.15); }
+    }
+
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(40px) scale(.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); }
+      to { transform: translateY(-120vh); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="lock" id="lock">
+    <h2>رسالة من القلب لسلومتي 🌹</h2>
+    <p>ادخلي تاريخ ميلادك علشان أقولك اللي في قلبي يا عمري</p>
+    <input 
+      type="password"
+      id="password"
+      placeholder="28/9"
+      autocomplete="off"
+    />
+    <button onclick="unlock()">افتحي الرسالة 🤍</button>
+  </div>
+
+  <div class="card" id="card">
+    <div class="heart">🌹</div>
+    <h1>سلومتي</h1>
+    <h2>كلام طالع من روح قلبي</h2>
+
+    <p id="message">
+ميهونش عليا زعلك يا روحي،
+ولو كنت زعلتك يبقى أكيد من غير قصدي.
+إنتي عمري وحياتي،
+ومتناميش تاني وإنتي زعلانة…
+أبشري، أنا موجود علشانك دايمًا 🤍
+    </p>
+
+    <button onclick="changeMessage()">كملي الرسالة 🌹</button>
+    <button onclick="endMessage()">خاتمة الرسالة 🤍</button>
+  </div>
+
+  <script>
+    const correctPassword = '28/9';
+
+    const messages = [
+      'ميهونش عليا زعلك يا عمري، وإنتي روح قلبي قبل أي حاجة 🤍',
+      'سلومتي، لو زعلتك في يوم يبقى من غير قصد، سامحيني يا حياتي 🌹',
+      'إنتي عمري وحياتي، ومش عايز أشوفك زعلانة أبداً… نامي وإنتي راضية 🤍',
+      'وبالمرة بقى، متناميش كتير وتسيبيني لوحدي 😌 هزار بس وحشتيني 🌸',
+      'أبشري يا سلومتي، طول ما أنا موجود زعلك ده مش هيكمل 🌹'
+    ];
+
+    function unlock() {
+      const input = document.getElementById('password').value;
+      if (input === correctPassword) {
+        document.getElementById('lock').style.display = 'none';
+        document.getElementById('card').style.display = 'block';
+        setInterval(createFlower, 800);
+      } else {
+        alert('جربي تاني يا روح قلبي 🌷');
+      }
+    }
+
+    function changeMessage() {
+      const msg = messages[Math.floor(Math.random() * messages.length)];
+      document.getElementById('message').innerText = msg;
+    }
+
+    function endMessage() {
+      document.getElementById('message').innerText =
+        'وفي الآخر يا سلومتي…\n' +
+        'متناميش وإنتي زعلانة، ولا تشيلي في قلبك حاجة.\n' +
+        'ميهونش عليا زعلك يا عمري، وإنتي روح قلبي وحياتي.\n' +
+        'الكلام خلص، بس إحساسي ناحيتك عمره ما يقفل 🤍';
+
+      const buttons = document.querySelectorAll('button');
+      buttons.forEach(btn => btn.disabled = true);
+
+      setTimeout(() => {
+        alert('تصبحي على خير يا روح قلبي 🌹');
+      }, 1500);
+    }
+
+    function createFlower() {
+      const flower = document.createElement('div');
+      flower.className = 'floating-flower';
+      flower.innerText = '🌹';
+      flower.style.left = Math.random() * 100 + 'vw';
+      flower.style.animationDuration = (6 + Math.random() * 5) + 's';
+      document.body.appendChild(flower);
+      setTimeout(() => flower.remove(), 11000);
+    }
+  </script>
+
+</body>
+</html>
+
